@@ -39,7 +39,7 @@ ggsave(
 
 test <- read.csv("diablo_final_test_results.csv")
 
-best_cv <- cv[cv$requested_keepX == 100, ]
+best_cv <- cv[cv$requested_keepX == test$keepX[1], ]
 
 comparison <- data.frame(
   Metric = rep(c("Accuracy", "Macro F1", "AUROC"), 2),
@@ -68,7 +68,10 @@ p2 <- ggplot(
   scale_y_continuous(limits = c(0, 1)) +
   labs(
     title = "DIABLO Model Performance",
-    subtitle = "keepX = 100, ncomp = 2",
+    subtitle = paste0(
+  "keepX = ", test$keepX[1],
+  ", ncomp = ", test$ncomp[1]
+),
     x = NULL,
     y = "Score"
   ) +

@@ -131,7 +131,7 @@ print(table(folds))
 # STEP 4: DEFINE keepX PARAMETER SWEEP
 # ============================================================
 
-keepX_values <- c(100, 200, 500, 1000, 2000)
+keepX_values <- c(10, 100, 200, 500)
 
 ncomp <- 2
 
@@ -441,12 +441,10 @@ cat("\nResults saved successfully!\n")
 # STEP 11: SELECT BEST keepX
 # ============================================================
 
-# Select the keepX with the highest validation AUROC.
+# Select the keepX with the highest validation accuracy.
 best_keepX <- summary_results$requested_keepX[
-  which.max(summary_results$auroc)
+  which.max(summary_results$accuracy)
 ]
-
-cat("\nBest keepX:", best_keepX, "\n")
 
 
 # ============================================================
