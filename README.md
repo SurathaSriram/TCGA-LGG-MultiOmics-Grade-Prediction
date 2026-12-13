@@ -43,6 +43,8 @@ For the single-omics workflow, the preprocessing notebook applies missing-value 
 
 ## Report comparison
 
+[Reported test results notebook](notebooks/reported_results.ipynb) shows the saved metrics and figure directly in GitHub.
+
 [Comparison scores](results/comparison/test_model_metrics.csv) and [test performance figure](results/comparison/test_model_comparison.png) summarize the final models. To regenerate the figure using the saved aggregate scores, run:
 
 ~~~sh
