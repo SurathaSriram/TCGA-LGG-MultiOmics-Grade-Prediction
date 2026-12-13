@@ -1,7 +1,7 @@
 
 library(ggplot2)
 
-cv <- read.csv("diablo_keepx_sweep_summary.csv")
+cv <- read.csv("results/diablo/diablo_keepx_sweep_summary.csv")
 
 cv_long <- data.frame(
   keepX = rep(cv$requested_keepX, 3),
@@ -29,7 +29,7 @@ p1 <- ggplot(
 print(p1)
 
 ggsave(
-  "diablo_keepx_sweep.png",
+  "results/diablo/diablo_keepx_sweep.png",
   plot = p1,
   width = 8,
   height = 5,
@@ -37,7 +37,7 @@ ggsave(
 )
 
 
-test <- read.csv("diablo_final_test_results.csv")
+test <- read.csv("results/diablo/diablo_final_test_results.csv")
 
 best_cv <- cv[cv$requested_keepX == test$keepX[1], ]
 
@@ -80,7 +80,7 @@ p2 <- ggplot(
 print(p2)
 
 ggsave(
-  "diablo_final_performance.png",
+  "results/diablo/diablo_final_performance.png",
   plot = p2,
   width = 8,
   height = 5,

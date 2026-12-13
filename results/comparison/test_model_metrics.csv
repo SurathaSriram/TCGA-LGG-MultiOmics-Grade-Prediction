@@ -1,0 +1,6 @@
+model,accuracy,auroc,macro_f1
+mRNA | Linear SVM,0.676,0.786,0.676
+miRNA | Random Forest,0.676,0.768,0.676
+DNA methylation | Linear SVM,0.667,0.734,0.666
+MOGONET,0.686,0.781,0.685
+DIABLO,0.627,0.756,0.613

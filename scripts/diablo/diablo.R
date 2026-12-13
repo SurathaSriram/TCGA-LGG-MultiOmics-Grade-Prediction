@@ -3,17 +3,18 @@ library(arrow)
 library(mixOmics)
 
 set.seed(42)
+dir.create("results/diablo", recursive = TRUE, showWarnings = FALSE)
 
 # ============================================================
 # STEP 1: LOAD DATA
 # ============================================================
 
 splits <- read.csv(
-  "data/tcga_lgg_data_splits.csv",
+  "data/splits/tcga_lgg_data_splits.csv",
   stringsAsFactors = FALSE
 )
 
-data_dir <- "data/preprocessed_data"
+data_dir <- "data/diablo"
 
 read_omics <- function(name, split) {
   as.data.frame(
@@ -423,13 +424,13 @@ print(summary_results)
 
 write.csv(
   results,
-  "diablo_keepx_cv_results.csv",
+  "results/diablo/diablo_keepx_cv_results.csv",
   row.names = FALSE
 )
 
 write.csv(
   summary_results,
-  "diablo_keepx_sweep_summary.csv",
+  "results/diablo/diablo_keepx_sweep_summary.csv",
   row.names = FALSE
 )
 
@@ -589,7 +590,7 @@ print(final_results)
 
 write.csv(
   final_results,
-  "diablo_final_test_results.csv",
+  "results/diablo/diablo_final_test_results.csv",
   row.names = FALSE
 )
 
