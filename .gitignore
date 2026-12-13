@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local analysis inputs and outputs
+.conda-env/
+*.parquet
+/data/
+/results/single_omics/
+/results/mogonet/*
+!/results/mogonet/reported/
+/results/legacy/
+**/oof_*.csv
+**/*predictions*.csv
