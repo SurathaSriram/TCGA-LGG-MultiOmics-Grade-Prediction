@@ -28,9 +28,38 @@ Obtain the [TCGA-LGG data from the NCI Genomic Data Commons](https://portal.gdc.
 
 For the single-omics workflow, the preprocessing notebook applies missing-value filtering, median imputation, and variance filtering using the development data. The MOGONET workflow starts from the separate preprocessed inputs. An earlier methylation variance screen used the full cohort without tumor grade labels. The upstream t-test for the supplied MOGONET matrices used development labels. The resulting MOGONET cross-validation scores are useful for tuning and should be interpreted in light of that upstream screening.
 
+## Environment setup
+
+### Python for Single Omics and MOGONET
+
+Use Python 3.12. The notebook checks used Python 3.12.6 on Windows. Create a fresh environment and install the pinned packages from the repository root.
+
+~~~powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+On macOS or Linux, use python3.12 to create the environment and .venv/bin/python to install the packages. In VS Code, select the .venv Python interpreter as the notebook kernel.
+
+If Windows reports WinError 206 while installing PyTorch, use a shorter environment path and select that interpreter in VS Code.
+
+~~~powershell
+$projectVenv = Join-Path $env:USERPROFILE ".tcga-lgg-venv"
+py -3.12 -m venv $projectVenv
+& "$projectVenv\Scripts\python.exe" -m pip install -r requirements.txt
+~~~
+
+### R for DIABLO
+
+Install [R](https://www.r-project.org/) and run these commands in the R console. [Bioconductor](https://bioconductor.org/packages/mixOmics/) provides mixOmics for compatible R releases.
+
+~~~r
+install.packages(c("arrow", "ggplot2", "BiocManager"), repos = "https://cloud.r-project.org")
+BiocManager::install("mixOmics")
+~~~
+
 ## Run the workflows
 
-- **Python notebooks** use Jupyter, pandas, NumPy, PyArrow, SciPy, scikit-learn, and Matplotlib. The single-omics notebook also uses mrmr-selection. MOGONET uses PyTorch and imports the package in src/mogonet_lib/. Open the notebooks from within the repository.
 - **Single omics** starts with the preprocessing notebook and then runs the nested CV notebook. The latter produces the B1–B3 test table.
 - **DIABLO** uses the R packages arrow, mixOmics, and ggplot2. From the repository root, run the following commands. The plot script can also run on the saved DIABLO result tables alone.
 

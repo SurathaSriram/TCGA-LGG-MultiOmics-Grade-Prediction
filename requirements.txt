@@ -1,0 +1,12 @@
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.8.0
+matplotlib==3.11.2
+torch==2.13.0
+mrmr-selection==0.2.8
+category-encoders==2.13.0
+polars==1.38.1
+joblib==1.5.3
+ipykernel==6.29.5
