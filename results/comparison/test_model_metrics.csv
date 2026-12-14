@@ -1,6 +1,6 @@
-model,accuracy,auroc,macro_f1
-mRNA | Linear SVM,0.676,0.786,0.676
-miRNA | Random Forest,0.676,0.768,0.676
-DNA methylation | Linear SVM,0.667,0.734,0.666
-MOGONET,0.686,0.781,0.685
-DIABLO,0.627,0.756,0.613
+model,task,k,feature_selection,accuracy,auroc,macro_f1,sensitivity_grade_iii,specificity_grade_ii,precision_grade_iii,precision_grade_ii
+mRNA | Linear SVM,B1,100,t-test,0.686,0.769,0.686,0.679,0.694,0.706,0.667
+miRNA | Random Forest,B2,100,t-test,0.676,0.768,0.676,0.623,0.735,0.717,0.643
+DNA methylation | Linear SVM,B3,100,mRMR,0.637,0.677,0.637,0.585,0.694,0.674,0.607
+MOGONET,,100,mRMR,0.686,0.772,0.680,0.528,0.857,0.800,0.627
+DIABLO,,200,Internal (keepX),0.627,0.756,0.613,,,,
