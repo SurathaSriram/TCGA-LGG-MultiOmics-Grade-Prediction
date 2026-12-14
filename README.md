@@ -41,6 +41,14 @@ py -3.12 -m venv .venv
 
 On macOS or Linux, use python3.12 to create the environment and .venv/bin/python to install the packages. In VS Code, select the .venv Python interpreter as the notebook kernel.
 
+If Windows reports WinError 206 while installing PyTorch, use a shorter environment path and select that interpreter in VS Code.
+
+~~~powershell
+$projectVenv = Join-Path $env:USERPROFILE ".tcga-lgg-venv"
+py -3.12 -m venv $projectVenv
+& "$projectVenv\Scripts\python.exe" -m pip install -r requirements.txt
+~~~
+
 ### R for DIABLO
 
 Install [R](https://www.r-project.org/) and run these commands in the R console. [Bioconductor](https://bioconductor.org/packages/mixOmics/) provides mixOmics for compatible R releases.
